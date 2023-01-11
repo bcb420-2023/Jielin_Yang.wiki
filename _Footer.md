@@ -1,0 +1,1 @@
+![](https://images.app.goo.gl/Wpu6m2sAtGXy41jo7) This copyrighted work is distributed under the [Creative Commons Attribution 4.0 International (CC BY) license](https://creativecommons.org/licenses/by/4.0/).
