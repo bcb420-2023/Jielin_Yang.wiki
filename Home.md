@@ -1,7 +1,18 @@
 Welcome to the Jielin Yang wiki!
 
+## About me
+I am a 3rd-year Bioinformatics and Computational Biology Specialist Student, with an additional major in Physiology and a minor in Immunology.
+
+Contact: jielin.yang@mail.utoronto.ca
+
+I enjoy working with multi-omics data relating to human diseases, especially the genetic and epigenetic predisposition of developmental cardiovascular disorders.
+
 A place to put all my journal entries.
 
-# BCB420 Course Journal - Jielin Yang
+## Course Journal
 
-## Section 1: R and Bioinformatics Basics
+### Section 1: R and Bioinformatics Basics
+
+## Insights!
+
+## Assignments
