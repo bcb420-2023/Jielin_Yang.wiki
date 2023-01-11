@@ -1,4 +1,4 @@
-## Objectives:
+## Objectives
 * Setting up the student GitHub repository
 * Preparing the student wiki page and getting familiar with its use
 * Learning docker as a tool for bioinformatics and setting it up for use
