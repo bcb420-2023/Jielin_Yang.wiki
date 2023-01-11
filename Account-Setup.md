@@ -4,7 +4,7 @@
 * Learning docker as a tool for bioinformatics and setting it up for use
 
 ## Time management:
-**Time estimated**: 2h, **taken**: 2h.
+**Time estimated**: 1h, **taken**: 2h.
 
 **Start date**: 2023-01-10, **End date**:  2023-01-10.
 
