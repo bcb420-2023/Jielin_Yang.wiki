@@ -4,7 +4,7 @@
 * Learning docker as a tool for bioinformatics and setting it up for use
 
 ## Time management:
-**Time estimated**: 2h, **taken**: .
+**Time estimated**: 2h, **taken**: 2h.
 
 **Start date**: 2023-01-10, **End date**:  2023-01-10.
 
@@ -16,6 +16,12 @@ Procedure following [Steipe B and Isserlin R](https://bcb420-2023.github.io/R_ba
 * Download [Docker Desktop for Windows](https://www.docker.com/products/docker-desktop/)
 > Error: Docker Desktop fails to start\
 > Solution: restart the device and restart Docker Desktop from the background
+* Test Docker installation by running `docker run hello-world` --> Docker installed correctly
+* Navigate to the file storage directory for the course
+`C:\Users\kirin\OneDrive - University of Toronto\Desktop\bcb420_code`
+* Pull image from `risserlin/bcb420-base-image:winter2023`
+> Error: the original command provided in the [guide](https://bcb420-2023.github.io/R_basics/index.html#windows) does not run. Terminal gives error message `docker: invalid reference format.`\
+> Solution: rather, run the following command: `docker run -e PASSWORD=changeit -v ${pwd}:/home/rstudio/projects -p 8787:8787 risserlin/bcb420-base-image:winter2023`
 
 
 ## Conclusion
