@@ -23,6 +23,11 @@ Procedure following [Steipe B and Isserlin R](https://bcb420-2023.github.io/R_ba
 > Error: the original command provided in the [guide](https://bcb420-2023.github.io/R_basics/index.html#windows) does not run. Terminal gives error message `docker: invalid reference format.`\
 > Solution: rather, run the following command: `docker run -e PASSWORD=changeit -v ${pwd}:/home/rstudio/projects -p 8787:8787 risserlin/bcb420-base-image:winter2023`
 
+## Running Docker
+* Open a web browser and type localhost:8787
+* Enter:
+
+
 
 ## Conclusion
 
