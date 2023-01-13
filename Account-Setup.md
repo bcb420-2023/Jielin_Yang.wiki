@@ -23,13 +23,13 @@ Procedure following [Steipe B and Isserlin R](https://bcb420-2023.github.io/R_ba
 > Error: the original command provided in the [guide](https://bcb420-2023.github.io/R_basics/index.html#windows) does not run. Terminal gives error message `docker: invalid reference format.`\
 > Solution: rather, run the following command: `docker run -e PASSWORD=changeit -v ${pwd}:/home/rstudio/projects -p 8787:8787 risserlin/bcb420-base-image:winter2023`
 
-## Running Docker
+### Running Docker
 * Open a web browser and type localhost:8787
 * Enter: Username: rstudio; Password: changeit
 > Here we used the default password without changing it
 * Set the appearance of the RStudio GUI under Tools -> Global Option
 
-## Testing file saving location, i.e. Volume
+### Testing file saving location, i.e. Volume
 * Created an empty R Notebook under `Test Run R Notebook`
 * Save the notebook under `./projects`
 * The './project' directory mirrors the current working directory in the Windows file system: `C:\Users\kirin\OneDrive - University of Toronto\Desktop\bcb420_code`, and an HTML and an rmd file have been saved in the local drive.
