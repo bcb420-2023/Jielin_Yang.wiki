@@ -13,6 +13,8 @@ I enjoy working with multi-omics data relating to human diseases, especially the
 > [1.1 Account Setup](https://github.com/bcb420-2023/Jielin_Yang/wiki/Account-Setup)
 > 
 > [1.2 R Basics](https://github.com/bcb420-2023/Jielin_Yang/wiki/R-Basics)
+>
+> [1.3 Bioinformatics Basics](https://github.com/bcb420-2023/Jielin_Yang/wiki/Bioinformatics-Basics)
 
 # Insights!
 
