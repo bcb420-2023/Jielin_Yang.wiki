@@ -3,7 +3,7 @@
 * Preparing the student wiki page and getting familiar with its use
 * Learning docker as a tool for bioinformatics and setting it up for use
 
-## Time management:
+## Time management
 **Time estimated**: 1h, **taken**: 2h.
 
 **Start date**: 2023-01-10, **End date**:  2023-01-10.
