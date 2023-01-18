@@ -96,3 +96,5 @@ Remember the three steps of creating a new image from a base image: 1) create a 
 Steipe B. and Isserlin R. (2023) R - Basics. https://bcb420-2023.github.io/R_basics/index.html
 
 Srivastav P. (n.d.) Docker for Beginner. https://docker-curriculum.com/
+
+Yang J. (2023) Account Setup. 
