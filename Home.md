@@ -15,6 +15,8 @@ I enjoy working with multi-omics data relating to human diseases, especially the
 > [1.2 R Basics](https://github.com/bcb420-2023/Jielin_Yang/wiki/R-Basics)
 >
 > [1.3 Bioinformatics Basics](https://github.com/bcb420-2023/Jielin_Yang/wiki/Bioinformatics-Basics)
+>
+> [1.4 Building Docker Image from BCB420 Base Image](https://github.com/bcb420-2023/Jielin_Yang/wiki/Building-Docker-Image-from-BCB420-Base-Image)
 
 # Insights!
 
