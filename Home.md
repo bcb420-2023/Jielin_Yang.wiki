@@ -8,6 +8,7 @@ Contact: jielin.yang@mail.utoronto.ca
 I enjoy working with multi-omics data relating to human diseases, especially the genetic and epigenetic predisposition of developmental cardiovascular disorders.
 
 # Course Journal
+To access the journal entries for all the activities documented in this course, please follow the link below, which will direct you to the page of each journal entry.
 
 ### Section 1: R and Bioinformatics Basics
 > [1.1 Account Setup](https://github.com/bcb420-2023/Jielin_Yang/wiki/Account-Setup)
