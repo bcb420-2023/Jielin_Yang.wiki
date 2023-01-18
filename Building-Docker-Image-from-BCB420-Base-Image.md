@@ -97,4 +97,4 @@ Steipe B. and Isserlin R. (2023) R - Basics. https://bcb420-2023.github.io/R_bas
 
 Srivastav P. (n.d.) Docker for Beginner. https://docker-curriculum.com/
 
-Yang J. (2023) Account Setup. 
+Yang J. (2023) Account Setup. https://github.com/bcb420-2023/Jielin_Yang/wiki/Account-Setup
