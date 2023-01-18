@@ -5,7 +5,7 @@
 * Use the container to complete basic tasks in R
 
 ## Time management
-**Time estimated**: 1h, **taken**: h.
+**Time estimated**: 1h, **taken**: 2h.
 
 **Start date**: 2023-01-18, **End date**: 2023-01-18.
 
@@ -48,7 +48,7 @@ The new image is built from the dockerfile. The following code is used to build 
 ```bash
 docker build 'C:/Users/kirin/OneDrive - University of Toronto/Desktop/bcb420_code/Jielin_Yang'
 ```
-This is a local path, which is the path to the root directory of the repository. Alternatively, the dockerfile is also accessible from the [GitHub repository](https://github.com/bcb420-2023/Jielin_Yang/blob/main/Dockerfile). The following code is used to build the image.
+This is a local path, which is the path to the root directory of the repository. Alternatively, the dockerfile is also accessible from the [GitHub repository](https://github.com/bcb420-2023/Jielin_Yang/blob/main/Homework%20assignment%20-%20Docker/Dockerfile). The following code is used to build the image.
 
 ```bash
 docker build https://github.com/bcb420-2023/Jielin_Yang.git
@@ -67,6 +67,8 @@ which shows the new image is successfully built and renamed.
 
 The new image was pushed to the [Docker Hub](https://hub.docker.com/repository/docker/kirin26/bcb420_jielin_yang/).
 
+Navigate to the directory where the files are stored for the container.
+
 To run the new image, the following code is used.
 ```bash
 docker run -e PASSWORD=changeit \
@@ -74,13 +76,23 @@ docker run -e PASSWORD=changeit \
     -p 1026:8787 \
     kirin26/bcb420_jielin_yang
 ```
+> Error: Cannot use 1026:1026 as the port number. The container can successfully run, but when accessing localhost:1026, the following error message is shown: `This site can’t be reached`.
+
 Sign in with the same credentials: `rstudio` and `changeit`. The new image is successfully run.
 
 ### Objective 3: Use the container to complete basic tasks in R
+A new R notebook is created in the container, in which the file is saved in the volume located in the specified local directory.
+
+The code for the basic R tasks can be found in the [notebook](https://github.com/bcb420-2023/Jielin_Yang/blob/main/Homework%20assignment%20-%20Docker/Homework%20assignment%20-%20Docker.Rmd).
 
 
 ## Conclusion
+Adding new functionalities of a docker image is straightforward. The new image can be built from the base image, and additional packages can be added to the new image. The new image can be run in a container, and the container can be used to complete basic tasks in R. However, the port number to the new image should be considered carefully. The port number should not be used by other applications.
 
 ## Outlook
+Remember the three steps of creating a new image from a base image: 1) create a dockerfile; 2) build the image; 3) run the image in a container. It is important to remember the syntax of the dockerfile, which is important for building future pipelines for actual projects.
 
 ## References
+Steipe B. and Isserlin R. (2023) R - Basics. https://bcb420-2023.github.io/R_basics/index.html
+
+Srivastav P. (n.d.) Docker for Beginner. https://docker-curriculum.com/
