@@ -20,7 +20,7 @@ To access the journal entries for all the activities documented in this course, 
 > [1.4 Building Docker Image from BCB420 Base Image](https://github.com/bcb420-2023/Jielin_Yang/wiki/Building-Docker-Image-from-BCB420-Base-Image)
 
 ### Section 2: Gene Expression Dataset Selection and Initial Processing
-[2.1 Gene Expression Dataset Selection](https://github.com/bcb420-2023/Jielin_Yang/wiki/Gene-Expression-Dataset-Selection)
+> [2.1 Gene Expression Dataset Selection](https://github.com/bcb420-2023/Jielin_Yang/wiki/Gene-Expression-Dataset-Selection)
 
 # Insights!
 
