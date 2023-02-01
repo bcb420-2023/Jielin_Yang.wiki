@@ -10,7 +10,7 @@
 
 ## Resources
 ### Link to R Notebook
-[Gene-Expression-Dataset-Selection.Rmd](https://github.com/bcb420-2023/Jielin_Yang/blob/main/Assignment%201/Gene_Expression_Dataset_Selection.Rmd)
+[Gene-Expression-Dataset-Selection.Rmd](https://github.com/bcb420-2023/Jielin_Yang/blob/main/Data%20set%20selection%20and%20initial%20processing/Gene_Expression_Dataset_Selection.Rmd)
 
 ### Software and Packages
 - RStudio and base environment under docker image `risserlin/bcb420-base-image` (see [here](https://hub.docker.com/r/risserlin/bcb420-base-image))
