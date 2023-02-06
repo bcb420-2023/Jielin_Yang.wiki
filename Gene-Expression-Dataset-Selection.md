@@ -123,10 +123,29 @@ By applying the above creteria, 3 datasets satisfy the criteria and are tentitiv
 
 Comparatively, the first dataset addresses some more interesting question, as the data provides the changes in gene expression pattern when cells are exposed to different compounds. However, this dataset has relatively low numbers of replicates. The second dataset provides a good comparison between the normal and failing samples, and the third dataset provides a good comparison between the failing samples from different patients. The last two datasets have a considerable number of replicates, in which the sample satisfies statistical analysis from the clinical research perspective.
 
-## Conclusion
+Upon detailed examination of the datasets, none of the three datasets are accepted because either the dataset is not provided in unnormalized count or lack publications related.
 
+We have performed additional searched with the database, but the new studies we obtained are not compatible with the downstream analysis agian. Therefore, we decided to search online directly using the GEO website.
+
+### GEO website search
+The GEO website search is performed with the following keywords:
+- `heart regeneration`
+- `heart failure`
+- `cardiac fibrosis`
+and we limited the search to the last 5 years, with filtering the number of samples to be at least 10.
+
+Many studies have been found, but the majority of the studies are not compatible with the downstream analysis for the same reasons as above. However, we have identified one study:
+ - [GSE203358](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE203358)
+
+The dataset is titled `Reduction of Cardiac Fibrosis by Interference With YAP-Dependent Transactivation`, uploaded on Jun 30, 2022. The related paper has been published in Circulation Research: [Reduction of Cardiac Fibrosis by Interference With YAP-Dependent Transactivation](https://www.ahajournals.org/doi/full/10.1161/CIRCRESAHA.121.319373).
+
+This dataset contains a total of 24 samples, with 6 repilcates for each group. Each group involves different treatments to cardiospheres derived primitive cardiac stromal cells, which is good candidate for analyzing its effect on cardiac fibrosis. The dataset is provided in unnormalized count. Therefore, this dataset is accepted for downstream analysis.
+
+## Conclusion
+Finding an appropriate dataset for downstream analysis is a challenging task. In particular, there lack a controlled vocaulary for describing datasets, and there lack MeSH terms to properly categorize the main point of the studies. Therefore, checking the primary literature related to the dataset is a very important way to ensure the quality of the dataset, and it is also critical to download the dataset to see if it is compatible with our desired analysis.
 
 ## Outlook
-
+Think about what could be important to consider when depositing a dataset that promotes reusability and reproduction of the results. Additionally, given the purpose of the study, since RNA-seq does not take the majority part of the study, what is the best way to analyze the data to support the main point of the study?
 
 ## References
+Garoffolo G, Casaburo M, Amadeo F, et al. Reduction of Cardiac Fibrosis by Interference With YAP-Dependent Transactivation. Circ Res. 2022;131(3):239-257. doi:10.1161/CIRCRESAHA.121.319373
