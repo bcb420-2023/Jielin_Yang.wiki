@@ -2,9 +2,9 @@
 * Selecting an appropriate RNA-seq dataset from GEO using the [GEOMetadb](https://bioconductor.org/packages/release/bioc/html/GEOmetadb.html) package
 
 ## Time management
-**Time estimated**: 4h, **taken**: 6h.
+**Time estimated**: 4h, **taken**: 10h.
 
-**Start date**: 2023-01-25, **End date** 2023-01-27: .
+**Start date**: 2023-01-25, **End date** 2023-02-02.
 
 ***
 
