@@ -21,6 +21,8 @@ To access the journal entries for all the activities documented in this course, 
 
 ### Section 2: Gene Expression Dataset Selection and Initial Processing
 > [2.1 Gene Expression Dataset Selection](https://github.com/bcb420-2023/Jielin_Yang/wiki/Gene-Expression-Dataset-Selection)
+>
+> [Assignment 1 - Data cleaning and identifier mapping](https://github.com/bcb420-2023/Jielin_Yang/wiki/Dataset-Cleaning-and-Identifier-Mapping)
 
 # Insights!
 > [Standardization in bioinformatics data deposition](https://github.com/bcb420-2023/Jielin_Yang/wiki/Standardization-in-bioinformatics-data-deposition)
