@@ -31,3 +31,5 @@ To access the journal entries for all the activities documented in this course, 
 
 # Assignments
 > [Assignment 1 R Notebook](https://github.com/bcb420-2023/Jielin_Yang/blob/main/Dataset%20selection%20and%20initial%20processing/Assignment_1_Data_cleaning_and_identifier_mapping.Rmd)
+> 
+> [Assignment 1 HTML Report](https://github.com/bcb420-2023/Jielin_Yang/blob/main/Dataset%20selection%20and%20initial%20processing/Assignment_1_Data_cleaning_and_identifier_mapping.html)
