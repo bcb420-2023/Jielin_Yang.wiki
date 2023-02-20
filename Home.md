@@ -24,6 +24,8 @@ To access the journal entries for all the activities documented in this course, 
 >
 > [2.2 Assignment 1 - Data cleaning and identifier mapping](https://github.com/bcb420-2023/Jielin_Yang/wiki/Dataset-Cleaning-and-Identifier-Mapping)
 
+### Section 3: Differential Gene Expression Analysis
+
 # Insights!
 > [Standardization in bioinformatics data deposition](https://github.com/bcb420-2023/Jielin_Yang/wiki/Standardization-in-bioinformatics-data-deposition)
 
