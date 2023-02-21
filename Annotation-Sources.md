@@ -43,8 +43,7 @@ The source of annotation chosen is the [Database for Annotation, Visualization a
 
 ## Conclusion
 
-
-## Outlook
+[DAVID](https://david.ncifcrf.gov/home.jsp) is a easy-to-use functional annotation tools that has a regularly updated, highly comprehensive knowledgebase that is curated upon several other credited databases. Its web-based interface and dataset download options make it a useful tool for functional annotation of genes.
 
 
 ## References
