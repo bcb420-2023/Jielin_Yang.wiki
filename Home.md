@@ -28,6 +28,8 @@ To access the journal entries for all the activities documented in this course, 
 
 # Insights!
 > [Standardization in bioinformatics data deposition](https://github.com/bcb420-2023/Jielin_Yang/wiki/Standardization-in-bioinformatics-data-deposition)
+>
+> [Standardization of Gene and Gene Product Nomenclature](https://github.com/bcb420-2023/Jielin_Yang/wiki/Standardization-of-Gene-and-Gene-Product-Nomenclature)
 
 # Assignments
 > [Assignment 1 R Notebook](https://github.com/bcb420-2023/Jielin_Yang/blob/main/Dataset%20selection%20and%20initial%20processing/Assignment_1_Data_cleaning_and_identifier_mapping.Rmd)
