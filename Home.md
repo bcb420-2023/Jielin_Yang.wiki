@@ -26,6 +26,8 @@ To access the journal entries for all the activities documented in this course, 
 
 ### Section 3: Differential Gene Expression Analysis
 > [3.1 Homework - Annotation Sources](https://github.com/bcb420-2023/Jielin_Yang/wiki/Annotation-Sources)
+> 
+> [3.2 Homework - G Profiler](https://github.com/bcb420-2023/Jielin_Yang/wiki/G-Profiler)
 
 # Insights!
 > [Standardization in bioinformatics data deposition](https://github.com/bcb420-2023/Jielin_Yang/wiki/Standardization-in-bioinformatics-data-deposition)
