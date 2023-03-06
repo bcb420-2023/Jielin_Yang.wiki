@@ -18,9 +18,10 @@ The process is documented in the following journal pages and the R Notebook:
 
 ### Dataset Selection:
 Journal page:
-[3.3 Differential Gene Expression Analysis and Preliminary ORA](https://github.com/bcb420-2023/Jielin_Yang/wiki/Differential-Gene-Expression-Analysis-and-Preliminary-ORA)
+[3.3 Assignment 2 - Differential Gene Expression Analysis and Preliminary ORA](https://github.com/bcb420-2023/Jielin_Yang/wiki/Differential-Gene-Expression-Analysis-and-Preliminary-ORA)
 
 R Notebook:
+[A2_Jielin_Yang.Rmd](https://github.com/bcb420-2023/Jielin_Yang/blob/main/A2_Jielin_Yang.Rmd)
 
 
 ### Dataset Cleaning and Identifier Mapping
