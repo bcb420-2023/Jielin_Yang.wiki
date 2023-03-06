@@ -6,22 +6,22 @@
 * Normalize the dataset using a suitable method
 
 ## Time management
-**Time estimated**: 48 hrs, **taken**: 72 hrs.
+**Time estimated**:  hrs, **taken**:  hrs.
 
-**Start date**: 2023-02-08, **End date** 2023-02-14.
+**Start date**: 2023-03-05, **End date** 2023-.
 
 ***
 
 ## Resources
-This journal page documents the progress of assignment 1 in the ongoing basis.
-Part of the process (dataset selection) is documented in the following journal pages and the R Notebook:
+This journal page documents the progress of assignment 2 in the ongoing basis.
+The process is documented in the following journal pages and the R Notebook:
 
 ### Dataset Selection:
 Journal page:
-[2.1 Gene Expression Dataset Selection](https://github.com/bcb420-2023/Jielin_Yang/wiki/Gene-Expression-Dataset-Selection)
+[3.3 Differential Gene Expression Analysis and Preliminary ORA](https://github.com/bcb420-2023/Jielin_Yang/wiki/Differential-Gene-Expression-Analysis-and-Preliminary-ORA)
 
 R Notebook:
-[Gene-Expression-Dataset-Selection.Rmd](https://github.com/bcb420-2023/Jielin_Yang/blob/main/Data%20set%20selection%20and%20initial%20processing/Gene_Expression_Dataset_Selection.Rmd)
+
 
 ### Dataset Cleaning and Identifier Mapping
 
