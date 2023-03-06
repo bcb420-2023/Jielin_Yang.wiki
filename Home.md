@@ -28,6 +28,8 @@ To access the journal entries for all the activities documented in this course, 
 > [3.1 Homework - Annotation Sources](https://github.com/bcb420-2023/Jielin_Yang/wiki/Annotation-Sources)
 > 
 > [3.2 Homework - G Profiler](https://github.com/bcb420-2023/Jielin_Yang/wiki/G-Profiler)
+>
+> [3.3 Differential Gene Expression Analysis and Preliminary ORA](https://github.com/bcb420-2023/Jielin_Yang/wiki/Differential-Gene-Expression-Analysis-and-Preliminary-ORA)
 
 # Insights!
 > [Standardization in bioinformatics data deposition](https://github.com/bcb420-2023/Jielin_Yang/wiki/Standardization-in-bioinformatics-data-deposition)
