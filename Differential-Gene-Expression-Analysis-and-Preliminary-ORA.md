@@ -42,6 +42,9 @@ the R notebook is linked as follows.
 
 ## Procedure and Results
 
+### Differential Gene Expression Analysis Comparing TGFβ1 and Control
+
+
 ## Conclusion
 
 
