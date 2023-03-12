@@ -161,6 +161,77 @@ samples in the second cluster, the top cluster still seems to be
 heterogeneous. Increasing the number of clusters may allow better
 clustering of genes into groups that are more homogeneous. Therefore, we finally chose k = 4, which provides a clustering of genes that are more homogeneous.
 
+### Differential Gene Expression Analysis
+
+#### Model building
+
+The selection of variables is an important step in building a correct and
+effective model. We used the `model.matrix` function to build the model,
+but one aspect of this function is that it takes the entire expression
+name into the model itself. Therefore, if using the following code
+
+```{r}
+model <- model.matrix(~0 + sample_matrix$treatment + sample_matrix$culture)
+```
+
+The name for each column in the model matrix consists of `sample_matrix$treatment<something>` and `sample_matrix$culture<something>`, which are not valid variable names in R. However, making the contrast using the `limma` package requires that these names are valid variable names. Therefore, it is important to factor out the conditions into a variable before building the model.
+
+```{r}
+# Extract the factors for the model
+treatments <- sample_matrix$treatment
+cultures <- sample_matrix$culture
+
+# Create the model
+model_treat_cul <- model.matrix(~0 + treatments + cultures)
+rownames(model_treat_cul) <- rownames(sample_matrix)
+```
+
+#### Comparing VTP to Control
+
+The first comparison we need to make to understand the antifibrotic effect
+of VTP under the normal conditions, which simulates the situation in
+which there is no additional profibrotic stimulus except mechanical
+strains. We have establied the following contrast
+
+```{r}
+                    Contrasts
+Levels               treatmentsVTP - treatmentsCTRL
+  treatmentsCTRL                                 -1
+  treatmentsTGFb                                  0
+  treatmentsTGFb_VTP                              0
+  treatmentsVTP                                   1
+  culturesM77                                     0
+  culturesM78                                     0
+  culturesM81                                     0
+  culturesM89                                     0
+  culturesM99                                     0
+```
+
+Based on the MDS plot and the heatmap, we have observed a mix of clustering
+between samples of different conditions. Therefore, we do not expect a very
+high amount of genes to be differentially expressed. Additionally, since we are focusing on fibrosis, which is a single phenotype, we would expect that
+the number of genes that are differentially expressed are moderate. 
+
+This is validated by the results of differential gene expression, in which we also tested on a threshold p-value of 0.01 to reduce the false discovery rate.
+
+For unadjusted p-values, here is the number of genes that pass the threshold:
+
+```{r}
+> sum(results_vtp_ctrl$PValue < 0.01)
+[1] 1766
+```
+
+But after adjusting for multiple testing, the number of genes that pass the threshold is reduced to:
+
+```{r}
+sum(results_vtp_ctrl$FDR < 0.01)
+[1] 70
+```
+
+Which is too low considering that VTP inhibits the YAP/TAZ complex, which is
+involved in many biological processes. Therefore, we set the threshold to 0.05.
+
+
 ### Differential Gene Expression Analysis Comparing TGFβ1 and Control
 
 
