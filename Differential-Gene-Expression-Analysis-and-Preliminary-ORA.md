@@ -1,9 +1,6 @@
 ## Objectives
-* Download the selected dataset from GEO
-* Perform basic exploratory data analysis
-* Identifier mapping to HGNC Symbols
-* Perform distribution analysis of the dataset
-* Normalize the dataset using a suitable method
+* Perform differential gene expression analysis comparing the addition of VTP to control with and without the presence of TGF-β1.
+* Perform threshold over-representation analysis (ORA) to identify enriched pathways in the differentially expressed genes.
 
 ## Time management
 **Time estimated**:  hrs, **taken**:  hrs.
@@ -64,13 +61,15 @@ counts. This have been verified by the following code:
 > raw <- read.csv("./Data/raw_counts_filtered_translated.csv", header = TRUE, row.names = 1)
 > any(raw != counts)
 [1] FALSE
-```{r}
+```
 
 Instead, the use of raw counts, instead of counts per million (CPM) values calculated based on the normalized library size, in turn provide higher
 flexibility for downstream analysis. This is also important as differential gene expression analysis using the `edgeR` package requires the
 use of a DGEList object, rather than a matrix of CPM values. Therefore, we imported the raw counts data from the csv file exported in assignment 1, using which we created a DGEList object object and calculate the normalization factor as well as dispersion.
 
 ### Heatmap for all genes
+
+#### Color palette
 
 We created a heatmap for all genes in the dataset to explore expression patterns across the samples. Since there are 24 samples in total, the
 use of annotation bar is important for clear visualization of the clustering of the map. We decided to use the heatmap in conjunction with
@@ -103,6 +102,8 @@ and define a subset of distinct colors with a defined number.
 ```
 
 From those palettes that are already defined in base R, we used the `viridis` and the `set3` palettes to define the colors for the annotation bar.
+
+#### Annotation bar
 
  > Problem: the first creation using the annotation defined in the above way does not correctly label the samples in the heatmap.
 
@@ -142,6 +143,23 @@ re-ordered the samples in the `heatmap_matrix` by an alphabetical order of the s
 ```{r}
 sample_matrix_sorted <- sample_matrix[colnames(heatmap_matrix),]
 ```
+
+#### K-means clustering
+
+K-means clustering allows us to group the genes into a number of
+defined clusters that share a similar expression pattern. We expected that choosing a correct number of clusters, we would be able to observe a clear distinction in the expression between
+treatment conditions within a cluster, and each cluster would
+define a subset of genes that are likely to be involved in a
+specific biological process.
+
+We first chose a cluster with k = 2. The following is the heatmap.
+
+![kmeans_2](https://github.com/bcb420-2023/Jielin_Yang/raw/main/images/heatmap_all.png)
+
+While the heatmap shows a clear distinction between the left most
+samples in the second cluster, the top cluster still seems to be 
+heterogeneous. Increasing the number of clusters may allow better
+clustering of genes into groups that are more homogeneous. Therefore, we finally chose k = 4, which provides a clustering of genes that are more homogeneous.
 
 ### Differential Gene Expression Analysis Comparing TGFβ1 and Control
 
