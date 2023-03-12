@@ -42,6 +42,107 @@ the R notebook is linked as follows.
 
 ## Procedure and Results
 
+### Data import
+
+In assignment 1, we have performed data filtering and normalization from the raw counts. In addition, we have also exported the processed data
+into a csv file that can be imported for the current assignment. However, in the last assignment, we use the following code to export the data:
+
+```{r}
+# Use edgeR to convert the DGEList object to a matrix of normalized counts
+expr_norm_matrix <- edgeR::as.matrix.DGEList(expr_dge)
+
+# Save the normalized data as a csv file
+write.csv(expr_norm_matrix, file = "./Data/expr_norm_counts.csv", row.names = TRUE)
+```
+
+Using the code above, we are converting the DGEList object to a matrix of normalized counts. However, the DGElist object stores the raw counts as
+a dataframe and the normalization factor as a separate vector. Since we employed the Trimmed Mean of M values (TMM) as the normalization method,
+it performs normalization on the library size, instead of the counts itself. Therefore, the data exported from the DGEList object is filtered
+counts. This have been verified by the following code:
+
+```{r}
+> raw <- read.csv("./Data/raw_counts_filtered_translated.csv", header = TRUE, row.names = 1)
+> any(raw != counts)
+[1] FALSE
+```{r}
+
+Instead, the use of raw counts, instead of counts per million (CPM) values calculated based on the normalized library size, in turn provide higher
+flexibility for downstream analysis. This is also important as differential gene expression analysis using the `edgeR` package requires the
+use of a DGEList object, rather than a matrix of CPM values. Therefore, we imported the raw counts data from the csv file exported in assignment 1, using which we created a DGEList object object and calculate the normalization factor as well as dispersion.
+
+### Heatmap for all genes
+
+We created a heatmap for all genes in the dataset to explore expression patterns across the samples. Since there are 24 samples in total, the
+use of annotation bar is important for clear visualization of the clustering of the map. We decided to use the heatmap in conjunction with
+the MDS plot to assess variable that likely contributes to the variation between samples. Therefore, we used the annotation bar to indicate
+treatment conditions of each sample and the original cardiosphere-derived primitive cardiac stromal cells (cSt-Cs) cultures used for each of the
+treatment. 
+
+To create the annotation bar, a set of distinct colors need to be defined for each group. We used the `hcl` functions to select the palette 
+and define a subset of distinct colors with a defined number. 
+
+```{r}
+> hcl.pals()
+  [1] "Pastel 1"      "Dark 2"        "Dark 3"        "Set 2"         "Set 3"         "Warm"          "Cold"         
+  [8] "Harmonic"      "Dynamic"       "Grays"         "Light Grays"   "Blues 2"       "Blues 3"       "Purples 2"    
+ [15] "Purples 3"     "Reds 2"        "Reds 3"        "Greens 2"      "Greens 3"      "Oslo"          "Purple-Blue"  
+ [22] "Red-Purple"    "Red-Blue"      "Purple-Orange" "Purple-Yellow" "Blue-Yellow"   "Green-Yellow"  "Red-Yellow"   
+ [29] "Heat"          "Heat 2"        "Terrain"       "Terrain 2"     "Viridis"       "Plasma"        "Inferno"      
+ [36] "Rocket"        "Mako"          "Dark Mint"     "Mint"          "BluGrn"        "Teal"          "TealGrn"      
+ [43] "Emrld"         "BluYl"         "ag_GrnYl"      "Peach"         "PinkYl"        "Burg"          "BurgYl"       
+ [50] "RedOr"         "OrYel"         "Purp"          "PurpOr"        "Sunset"        "Magenta"       "SunsetDark"   
+ [57] "ag_Sunset"     "BrwnYl"        "YlOrRd"        "YlOrBr"        "OrRd"          "Oranges"       "YlGn"         
+ [64] "YlGnBu"        "Reds"          "RdPu"          "PuRd"          "Purples"       "PuBuGn"        "PuBu"         
+ [71] "Greens"        "BuGn"          "GnBu"          "BuPu"          "Blues"         "Lajolla"       "Turku"        
+ [78] "Hawaii"        "Batlow"        "Blue-Red"      "Blue-Red 2"    "Blue-Red 3"    "Red-Green"     "Purple-Green" 
+ [85] "Purple-Brown"  "Green-Brown"   "Blue-Yellow 2" "Blue-Yellow 3" "Green-Orange"  "Cyan-Magenta"  "Tropic"       
+ [92] "Broc"          "Cork"          "Vik"           "Berlin"        "Lisbon"        "Tofino"        "ArmyRose"     
+ [99] "Earth"         "Fall"          "Geyser"        "TealRose"      "Temps"         "PuOr"          "RdBu"         
+[106] "RdGy"          "PiYG"          "PRGn"          "BrBG"          "RdYlBu"        "RdYlGn"        "Spectral"     
+[113] "Zissou 1"      "Cividis"       "Roma"
+```
+
+From those palettes that are already defined in base R, we used the `viridis` and the `set3` palettes to define the colors for the annotation bar.
+
+ > Problem: the first creation using the annotation defined in the above way does not correctly label the samples in the heatmap.
+
+Upon further investigation, we found that the problem is due to the fact that we used the following lines to define the annotation:
+
+```{r}
+# Treatment Conditions
+treatments <- unique(sample_matrix$treatment)
+
+# Define 4 colours for the 4 treatment conditions
+treatment_col <- hcl.colors(4, palette = "viridis")
+names(treatment_col) <- treatments
+
+# Culture Replicates
+cultures <- unique(sample_matrix$culture)
+
+# Define 6 colours for the 6 culture replicates
+culture_col <- hcl.colors(6, palette = "set3")
+names(culture_col) <- cultures
+
+# Create an annotation dataframe
+anno_df <- data.frame(treatment = sample_matrix$treatment,
+                      culture = sample_matrix$culture)
+anno_col <- list(treatment = treatment_col, culture = culture_col)
+
+# Create the heatmap annotation
+hmap_anno <- ComplexHeatmap::HeatmapAnnotation(
+                    df = anno_df,
+                    col = anno_col)
+```
+
+However, the order in which the samples are listed in `sample_matrix` is defined originally by the dataset itself, whereas the heatmap uses the
+`heatmap_matrix` that has a different order of samples. This is because that the heatmap is scaled, during which taking the transpose of the data
+re-ordered the samples in the `heatmap_matrix` by an alphabetical order of the sample names. After correcting the order of the samples in the
+`sample_matrix`, the annotation bar was correctly labeled.
+
+```{r}
+sample_matrix_sorted <- sample_matrix[colnames(heatmap_matrix),]
+```
+
 ### Differential Gene Expression Analysis Comparing TGFβ1 and Control
 
 
