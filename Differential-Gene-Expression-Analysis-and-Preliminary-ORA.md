@@ -232,15 +232,21 @@ Which is too low considering that VTP inhibits the YAP/TAZ complex, which is
 involved in many biological processes. Therefore, we set the threshold to 0.05.
 
 
-### Differential Gene Expression Analysis Comparing TGFβ1 and Control
-
-
-
-
 ### Over-representation Analysis
+
+The common workflow of performing over-representation analysis in DAVID is as follows:
+
+1. Upload the list of genes that are differentially expressed, the list of genes is a text file with one gene name per line
+2. Select official gene symbols as the identifier type, with Homo sapiens as the species
+3. Add the gene list to the analysis
+4. Choose Functional Annotation chart as the output format, and select the following categories:
+    - GO: Biological Process - Direct
+    - Reactome Pathways
+5. Options to include FDR and Fisher's exact test
 
 #### VTP vs Control under Normal Conditions
 
+A set threshold using FDR < 0.05 was first used to extract a list of genes that are differentially expressed between VTP and Control without the addition of TFGb. A total of 1040 genes are determined to be differentially expressed, including 605 upregulated genes and 435 downregulated genes. 
 
 ```{r}
 # Extract a gene list with thresholded FDR < 0.05
@@ -259,9 +265,26 @@ write.table(rownames(deg_vtp_ctrl[deg_vtp_ctrl$logFC < 0, ]),
             row.names = FALSE, col.names = FALSE)
 ```
 
+This generates 209 enriched genesets for all differentially expressed genes, 64 for upregulated only, and 335 downregulated only. The top genesets are similar to those found when the threshold also includes a fold change > 2, but there are many more smaller genesets that do not seem to be highly biologically relevant, especially for the upregulated genes. 
+
+| Category            | Term                                                                              | Count | %        | PValue                 | Genes                                                                                                               | List Total | Pop Hits | Pop Total | Fold Enrichment | Bonferroni            | Benjamini             | FDR                  |
+|---------------------|-----------------------------------------------------------------------------------|-------|----------|-----------------------|---------------------------------------------------------------------------------------------------------------------|------------|----------|-----------|----------------|-----------------------|-----------------------|----------------------|
+| REACTOME_PATHWAY    | R-HSA-3000171~Non-integrin membrane-ECM interactions                               | 18    | 1.7578125 | 2.6066609029714166E-8 | ITGB1, LAMA2, LAMB2, LAMA4, ITGB3, SDC2, COL11A1, TNC, FN1, CASK, LAMB1, LAMC1, COL3A1, COL4A4, COL5A2, COL4A5, ITGAV, DDR2 | 644        | 59       | 10946     | 5.185493209811559  | 3.803045982475606E-5   | 3.805724918338268E-5   | 3.761411682987754E-5  |
+| REACTOME_PATHWAY    | R-HSA-1474244~Extracellular matrix organization                                   | 42    | 4.1015625 | 3.2958401414733537E-7 | FBN2, ITGB1, APP, LAMA2, LAMA4, COL11A1, ITGB3, SDC2, COL12A1, TNC, ICAM3, PLOD2, LAMC1, NID1, NID2, FBLN5, HAPLN1, SCUBE3, MMP24, CTSK, ITGAV, JAM2, ITGA4, LAMB2, ITGA1, FN1, ADAM10, CASK, LAMB1, COL3A1, VCAN, P4HA1, P4HA2, COL4A4, MFAP3, COL5A2, COL4A5, COL6A3, ADAM9, CD47, FBN1, DDR2 | 644        | 300      | 10946     | 2.3795652173913044 | 4.807475597897737E-4   | 2.4059633032755482E-4  | 2.3779486620730247E-4 |
+| REACTOME_PATHWAY    | R-HSA-3000157~Laminin interactions                                               | 12    | 1.171875 | 5.163299437037539E-7  | ITGB1, LAMA2, LAMB2, COL4A4, LAMA4, ITGA1, COL4A5, ITGAV, LAMB1, LAMC1, NID1, NID2                                  | 644        | 30       | 10946     | 6.798757763975155  | 7.530419038472846E-4   | 2.5128057260249357E-4  | 2.483547029215056E-4 |
+| GOTERM_BP_DIRECT    | GO:0007155~cell adhesion                                                        | 54    | 5.2734375 | 1.0474131846904647E-6
+
+
+
 
 
 #### VTP vs Control under Profibrotic TGF-β1
+
+We further compared the effect of VTP under the presence of TGF-β1, which is a profibrotic cytokine. There are only 14 differentially expressed genes between VTP and Control under TGF-β1, including 3 upregulated genes and 11 downregulated genes. Here,
+the threshold is set to FDR < 0.05 only, without any limit on fold change. 
+
+We performed ORA as the same way as above.
+
 ```{r}
 # Extract a gene list with thresholded FDR < 0.05
 write.table(rownames(deg_vtp_tgf),
@@ -279,6 +302,18 @@ write.table(rownames(deg_vtp_tgf[deg_vtp_tgf$logFC < 0, ]),
             row.names = FALSE, col.names = FALSE)
 ```
 
+A total of 16 genesets were found enriched when all genes are used for ORA, but non of them passes multiple testing correction. Additionally, no genesets were found enriched when only upregulated genes are selected.
+
+| Category           | Term                                                                     | Count | %                 | PValue                | Genes                 | List Total | Pop Hits | Pop Total | Fold Enrichment | Bonferroni         | Benjamini          | FDR                |
+|--------------------|--------------------------------------------------------------------------|-------|-------------------|----------------------|-----------------------|------------|----------|-----------|----------------|--------------------|--------------------|--------------------|
+| REACTOME_PATHWAY   | R-HSA-8978868~Fatty acid metabolism                                      | 3     | 21.428571428571427 | 0.00868683122206489  | SCD, CYP1A1, FADS1     | 10         | 177      | 10946     | 18.552542372881355 | 0.42786827605806144 | 0.5288112417133697  | 0.5288112417133697  |
+| GOTERM_BP_DIRECT   | GO:0006636~unsaturated fatty acid biosynthetic process                   | 2     | 14.285714285714285 | 0.009273504313973342 | SCD, FADS1             | 13         | 15       | 19333     | 198.28717948717951 | 0.7928960195545625  | 0.6914381897084402  | 0.6914381897084402  |
+| GOTERM_BP_DIRECT   | GO:0033189~response to vitamin A                                          | 2     | 14.285714285714285 | 0.01234711053050786  | CYP1A1, FADS1          | 13         | 20       | 19333     | 148.71538461538464 | 0.877500806241858   | 0.6914381897084402  | 0.6914381897084402  |
+| GOTERM_BP_DIRECT   | GO:0042759~long-chain fatty acid biosynthetic process                     | 2     | 14.285714285714285 | 0.01234711053050786  | CYP1A1, FADS1          | 13         | 20       | 19333     | 148.71538461538464 | 0.877500806241858   | 0.6914381897084402  | 0.6914381897084402  |
+| REACTOME_PATHWAY   | R-HSA-9619665~EGR2 and SOX10-mediated initiation of Schwann cell myelination | 2     | 14.285714285714285 | 0.022796192417304236 | DRP2, LAMA2            | 10         | 28       | 10946     | 78.18571428571428  | 0.7714139981716356  | 0.5288112417133697  | 0.5288112417133697  |
+| REACTOME_PATHWAY   | R-HSA-8874081~MET activates PTK2 signaling                                 | 2     | 14.285714285714285 | 0.024406672694463213 | LAMA2, COL11A1         | 10         | 30       | 10946     | 72.97333333333333  | 0.7943140820056507  | 0.5288112417133697  | 0.528811241
+
+
 ### Knitting the document
 
 ```{bash}
@@ -288,12 +323,73 @@ docker run -v ${PWD}:/home/rstudio/projects --user rstudio risserlin/bcb420-base
 
 ## Conclusion
 
+Both differential gene expression analysis and the subsequent threshold overrepresentation analysis suggest that the use of VTP can inhibit the YAP/TAZ complex and generates an anti-fibrotic phenotype on the target cell. However, such effect is limited only to the cell under straining conditions, or in other words, what the cell can experience during cardiac overload. However, the effect of VTP on preventing cardiac fibrosis is not observable when a potent profibrotic cytokine is present.
 
 
 ## Outlook
 
+Further work should emphasize the network of the enriched genesets in the context of VTP treatment. A set of downregulated genes should be focused, and in particular how many of those pathways that are related to cardiac development, ECM remodeling, and cell adhesion, are clusterd for better understanding of the gene netowrk.
 
 
 ## References
 Garoffolo G, Casaburo M, Amadeo F, et al. Reduction of cardiac fibrosis by interference with YAP-dependent transactivation. Circulation Research. 2022;131(3):239-257.
+
+Porter KE, Turner NA. Cardiac fibroblasts: At the heart of myocardial remodeling. Pharmacology & therapeutics. 2009;123(2):255-278.
+
+Tallquist MD, Molkentin JD. Redefining the identity of cardiac fibroblasts. Nature Reviews Cardiology. 2017;14(8):484-491.
+
+Elosegui-Artola A, Andreu I, Beedle AE, et al. Force triggers YAP nuclear entry by regulating transport across nuclear pores. Cell. 2017;171(6):1397-1410.
+
+Panciera T, Azzolin L, Cordenonsi M, Piccolo S. Mechanobiology of YAP and TAZ in physiology and disease. Nature reviews Molecular cell biology. 2017;18(12):758-770.
+
+Brusatin G, Panciera T, Gandin A, Citron A, Piccolo S. Biomaterials and engineered microenvironments to control YAP/TAZ-dependent cell behaviour. Nature materials. 2018;17(12):1063-1075.
+
+Saadat S, Noureddini M, Mahjoubin-Tehran M, et al. Pivotal role of TGF-β
+/smad signaling in cardiac fibrosis: Non-coding RNAs as effectual players. Frontiers in cardiovascular medicine. 2021;7:588347.
+
+Durinck S, Spellman PT, Birney E, Huber W. Mapping identifiers for the integration of genomic datasets with the r/bioconductor package biomaRt. Nature protocols. 2009;4(8):1184-1191.
+
+Robinson MD, McCarthy DJ, Smyth GK. edgeR: A bioconductor package for differential expression analysis of digital gene expression data. bioinformatics. 2010;26(1):139-140.
+
+Walker EJ, Heydet D, Veldre T, Ghildyal R. Transcriptomic changes during TGF-β
+-mediated differentiation of airway fibroblasts to myofibroblasts. Scientific reports. 2019;9(1):20377.
+
+Gu Z, Eils R, Schlesner M. Complex heatmaps reveal patterns and correlations in multidimensional genomic data. Bioinformatics. 2016;32(18):2847-2849.
+
+Gu Z, Gu L, Eils R, Schlesner M, Brors B. Circlize implements and enhances circular visualization in r. Bioinformatics. 2014;30(19):2811-2812.
+
+Sharko J, Grinstein GG, Marx KA, et al. Heat map visualizations allow comparison of multiple clustering results and evaluation of dataset quality: Application to microarray data. In: 2007 11th International Conference Information Visualization (IV’07). IEEE; 2007:521-526.
+
+Lun AT, Chen Y, Smyth GK. It’s DE-licious: A recipe for differential expression analyses of RNA-seq experiments using quasi-likelihood methods in edgeR. Statistical genomics: methods and protocols. Published online 2016:391-416.
+
+McCarthy DJ, Chen Y, Smyth GK. Differential expression analysis of multifactor RNA-seq experiments with respect to biological variation. Nucleic acids research. 2012;40(10):4288-4297.
+
+Ritchie ME, Phipson B, Wu D, et al. Limma powers differential expression analyses for RNA-sequencing and microarray studies. Nucleic acids research. 2015;43(7):e47-e47.
+
+Ahmed A, Syed JN, Chi L, et al. KDM8 epigenetically controls cardiac metabolism to prevent initiation of dilated cardiomyopathy. Nature Cardiovascular Research. Published online 2023:1-18.
+
+Korthauer K, Kimes PK, Duvallet C, et al. A practical guide to methods controlling false discoveries in computational biology. Genome biology. 2019;20(1):1-21.
+
+Moore-Morris T, Guimarães-Camboa N, Banerjee I, et al. Resident fibroblast lineages mediate pressure overload–induced cardiac fibrosis. The Journal of clinical investigation. 2014;124(7):2921-2934.
+
+Nwogu JI, Geenen D, Bean M, Brenner MC, Huang X, Buttrick PM. Inhibition of collagen synthesis with prolyl 4-hydroxylase inhibitor improves left ventricular function and alters the pattern of left ventricular dilatation after myocardial infarction. Circulation. 2001;104(18):2216-2221.
+
+Pizzagalli MD, Bensimon A, Superti-Furga G. A guide to plasma membrane solute carrier proteins. The FEBS journal. 2021;288(9):2784-2835.
+
+Totaro A, Panciera T, Piccolo S. YAP/TAZ upstream signals and downstream responses. Nature cell biology. 2018;20(8):888-899.
+
+Reimand J, Isserlin R, Voisin V, et al. Pathway enrichment analysis and visualization of omics data using g: Profiler, GSEA, cytoscape and EnrichmentMap. Nature protocols. 2019;14(2):482-517.
+
+Huang DW, Sherman BT, Lempicki RA. Systematic and integrative analysis of large gene lists using DAVID bioinformatics resources. Nature protocols. 2009;4(1):44-57.
+
+Ashburner M, Ball CA, Blake JA, et al. Gene ontology: Tool for the unification of biology. Nature genetics. 2000;25(1):25-29.
+
+Vastrik I, D’Eustachio P, Schmidt E, et al. Reactome: A knowledge base of biologic pathways and processes. Genome biology. 2007;8:1-13.
+
+Bowers SL, Meng Q, Molkentin JD. Fibroblasts orchestrate cellular crosstalk in the heart through the ECM. Nature Cardiovascular Research. 2022;1(4):312-321.
+
+Xin M, Kim Y, Sutherland LB, et al. Regulation of insulin-like growth factor signaling by yap governs cardiomyocyte proliferation and embryonic heart size. Science signaling. 2011;4(196):ra70-ra70.
+
+Aashaq S, Batool A, Mir SA, Beigh MA, Andrabi KI, Shah ZA. TGF-β
+ signaling: A recap of SMAD-independent and SMAD-dependent pathways. Journal of Cellular Physiology. 2022;237(1):59-85.
 
