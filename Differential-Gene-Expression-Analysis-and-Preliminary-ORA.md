@@ -279,6 +279,11 @@ write.table(rownames(deg_vtp_tgf[deg_vtp_tgf$logFC < 0, ]),
             row.names = FALSE, col.names = FALSE)
 ```
 
+### Knitting the document
+
+```{bash}
+docker run -v ${PWD}:/home/rstudio/projects --user rstudio risserlin/bcb420-base-image /usr/local/bin/R -e "rmarkdown::render('/home/rstudio/projects/Jielin_Yang/A2_Jielin_Yang',output_file='/home/rstudio/projects/Jielin_Yang/A2_Jielin_Yang.html')" > processing_output_filename
+```
 
 
 ## Conclusion
