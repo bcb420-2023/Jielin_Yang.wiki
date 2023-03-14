@@ -231,6 +231,12 @@ sum(results_vtp_ctrl$FDR < 0.01)
 Which is too low considering that VTP inhibits the YAP/TAZ complex, which is
 involved in many biological processes. Therefore, we set the threshold to 0.05.
 
+#### Comparing VTP to Control under TGFb
+
+Only a few genes are differentially expressed between VTP and Control once TGFb is added. This is shown in the following volcano plot.
+
+![volcano_vtp_tgf](https://github.com/bcb420-2023/Jielin_Yang/raw/main/images/volcano_vtp_tgf.png)
+
 
 ### Over-representation Analysis
 
