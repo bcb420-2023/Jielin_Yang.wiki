@@ -235,6 +235,52 @@ involved in many biological processes. Therefore, we set the threshold to 0.05.
 ### Differential Gene Expression Analysis Comparing TGFβ1 and Control
 
 
+
+
+### Over-representation Analysis
+
+#### VTP vs Control under Normal Conditions
+
+
+```{r}
+# Extract a gene list with thresholded FDR < 0.05
+write.table(rownames(deg_vtp_ctrl),
+            file = "./Data/deg_vtp_ctrl_FDR.txt", quote = FALSE, 
+            row.names = FALSE, col.names = FALSE)
+
+# Extract a gene list with thresholded FDR < 0.05 for up-regulated genes
+write.table(rownames(deg_vtp_ctrl[deg_vtp_ctrl$logFC > 0, ]),
+            file = "./Data/deg_vtp_ctrl_FDR_upreg.txt", quote = FALSE, 
+            row.names = FALSE, col.names = FALSE)
+
+# Extract a gene list with thresholded FDR < 0.05 for down-regulated genes
+write.table(rownames(deg_vtp_ctrl[deg_vtp_ctrl$logFC < 0, ]),
+            file = "./Data/deg_vtp_ctrl_FDR_downreg.txt", quote = FALSE, 
+            row.names = FALSE, col.names = FALSE)
+```
+
+
+
+#### VTP vs Control under Profibrotic TGF-β1
+```{r}
+# Extract a gene list with thresholded FDR < 0.05
+write.table(rownames(deg_vtp_tgf),
+            file = "./Data/deg_vtp_tgf_FDR.txt", quote = FALSE, 
+            row.names = FALSE, col.names = FALSE)
+
+# Extract a gene list with thresholded FDR < 0.05 for up-regulated genes
+write.table(rownames(deg_vtp_tgf[deg_vtp_tgf$logFC > 0, ]),
+            file = "./Data/deg_vtp_tgf_FDR_upreg.txt", quote = FALSE, 
+            row.names = FALSE, col.names = FALSE)
+
+# Extract a gene list with thresholded FDR < 0.05 for down-regulated genes
+write.table(rownames(deg_vtp_tgf[deg_vtp_tgf$logFC < 0, ]),
+            file = "./Data/deg_vtp_tgf_FDR_downreg.txt", quote = FALSE, 
+            row.names = FALSE, col.names = FALSE)
+```
+
+
+
 ## Conclusion
 
 
