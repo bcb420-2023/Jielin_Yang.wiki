@@ -32,7 +32,7 @@ To access the journal entries for all the activities documented in this course, 
 > [3.3 Assignment 2 - Differential Gene Expression Analysis and Preliminary ORA](https://github.com/bcb420-2023/Jielin_Yang/wiki/Differential-Gene-Expression-Analysis-and-Preliminary-ORA)
 
 ### Section 4: Gene Set Enrichment Analysis
-> [Homework Assignment - GSEA](https://github.com/bcb420-2023/Jielin_Yang/wiki/GSEA)
+> [4.1 Homework Assignment - GSEA](https://github.com/bcb420-2023/Jielin_Yang/wiki/GSEA)
 > 
 
 # Insights!
