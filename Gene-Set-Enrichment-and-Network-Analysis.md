@@ -1,5 +1,6 @@
 ## Objectives
-* 
+* Perform non-threshold-based Gene Set Enrichment Analysis (GSEA) based on the differential gene expression analysis results from Assignment 2.
+* Using network analysis, identify the most important genes and pathways in antifibrosis treatments.
 
 ## Time management
 **Time estimated**: 12 hrs, **taken**:  hrs.
@@ -12,6 +13,8 @@
 This journal page documents the progress of assignment 3 on an ongoing basis.
 The process is documented in the following journal pages and the R Notebook:
 
+- [Journal](https://github.com/bcb420-2023/Jielin_Yang/wiki/Gene-Set-Enrichment-and-Network-Analysis)
+- [R Notebook](https://github.com/bcb420-2023/Jielin_Yang/blob/main/A3_Jielin_Yang.Rmd)
 
 
 Previously, we have completed two additional stages of the analysis, which are linked as follows:
@@ -23,9 +26,8 @@ Previously, we have completed two additional stages of the analysis, which are l
 
 ### Differential Gene Expression Analysis and Preliminary ORA
 
-
-
-
+- [Journal](https://github.com/bcb420-2023/Jielin_Yang/wiki/Differential-Gene-Expression-Analysis-and-Preliminary-ORA)
+- [Report](https://github.com/bcb420-2023/Jielin_Yang/blob/main/A2_Jielin_Yang.html)
 
 
 ### Software and Packages
