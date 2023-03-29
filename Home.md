@@ -43,6 +43,8 @@ To access the journal entries for all the activities documented in this course, 
 > [Should I remove PCR duplication for RNA seq analysis](https://github.com/bcb420-2023/Jielin_Yang/wiki/Should-I-remove-PCR-duplication-for-RNA-seq-analysis)
 > 
 > [Gene Set Enrichment - What defines a gene set](https://github.com/bcb420-2023/Jielin_Yang/wiki/Gene-Set-Enrichment---What-defines-a-gene-set)
+>
+> [Community Detection of Functional Enrichment Networks](https://github.com/bcb420-2023/Jielin_Yang/wiki/Community-Detection-of-Functional-Enrichment-Networks)
 
 # Assignments
 > [Assignment 1 R Notebook](https://github.com/bcb420-2023/Jielin_Yang/blob/main/Dataset%20selection%20and%20initial%20processing/Assignment_1_Data_cleaning_and_identifier_mapping.Rmd)
