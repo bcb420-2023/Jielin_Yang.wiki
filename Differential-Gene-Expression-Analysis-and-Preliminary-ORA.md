@@ -3,9 +3,9 @@
 * Perform threshold over-representation analysis (ORA) to identify enriched pathways in the differentially expressed genes.
 
 ## Time management
-**Time estimated**:  hrs, **taken**:  hrs.
+**Time estimated**: 12 hrs, **taken**: 12 hrs.
 
-**Start date**: 2023-03-05, **End date** 2023-.
+**Start date**: 2023-03-05, **End date** 2023-03-13.
 
 ***
 
