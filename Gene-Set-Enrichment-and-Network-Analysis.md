@@ -38,6 +38,42 @@ Additionally, we require the GSEA software and the Cytoscape software (with Enri
 
 ## Procedure and Results
 
+### Gene Set Enrichment Analysis
+
+The aim of the study is to evaluate the effect of VTP treatment on the expression of genes related to cardiac fibrosis. We have previously performed threshold over representation analysis on two sets of comparisons, i.e., VTP vs control and VTP + TGF-β vs control + TGF-β. Here, we will perform GSEA on the same two sets of comparisons.
+
+#### VTP vs control
+
+The following illustrate the specific parameters used for GSEA:
+
+- **Software:** GSEA 4.3.2
+- **Ranked gene list:** vtp_ctrl.rnk, available [here](https://github.com/bcb420-2023/Jielin_Yang/blob/main/Data/vtp_ctrl.rnk)
+- **Gene set library:** Human_GOBP_AllPathways_no_GO_iea_March_02_2023_symbol.gmt, available [here](http://download.baderlab.org/EM_Genesets/March_02_2023/Human/symbol/)
+- **Analysis type:** GSEAPreranked
+- **Permutation type:** gene set (which is now default for GSEAPreranked)
+- **Number of permutations:** 1000
+- **Max size:** 200
+- **Min size:** 15
+
+
+
+#### VTP + TGF-β vs control + TGF-β
+
+The following illustrate the specific parameters used for GSEA:
+
+- **Ranked gene list:** vtp_tgf.rnk, available [here](https://github.com/bcb420-2023/Jielin_Yang/blob/main/Data/vtp_tgf.rnk)
+- **Gene set library:** Human_GOBP_AllPathways_no_GO_iea_March_02_2023_symbol.gmt, available [here](http://download.baderlab.org/EM_Genesets/March_02_2023/Human/symbol/)
+- **Analysis type:** GSEAPreranked
+- **Permutation type:** gene set (which is now default for GSEAPreranked)
+- **Number of permutations:** 1000
+- **Max size:** 200
+- **Min size:** 15
+
+
+
+
+
+
 
 
 ## Conclusion
