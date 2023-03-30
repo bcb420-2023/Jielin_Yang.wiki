@@ -55,6 +55,8 @@ The following illustrate the specific parameters used for GSEA:
 - **Max size:** 200
 - **Min size:** 15
 
+> Error: when we import the GSEA results, which are a series of tsv files that contains the gene sets as well as the enrichment scores and p-values associated with then, R cannot successfully import the data. It reports that certain lines has the incorrect number of columns. However, the TSV file itself is correct, which means that it is likely an encoding issue with certain white space characters in the file. This problem is resolved when we used the following argument `read.table(fill = TRUE)`, but it results in multiple lines having filling of data and misalignment of multiple columns. Hence, we used Microsoft Excel to parse the file into a data frame, and convert it into a csv file. Changing the delimiter to a comma allowed us to resolve the issue. R can then successfully import the data.
+
 
 
 #### VTP + TGF-β vs control + TGF-β
