@@ -33,7 +33,8 @@ To access the journal entries for all the activities documented in this course, 
 
 ### Section 4: Gene Set Enrichment Analysis
 > [4.1 Homework Assignment - GSEA](https://github.com/bcb420-2023/Jielin_Yang/wiki/GSEA)
-> 
+>
+> [4.2 Assignment 3 - Gene Set Enrichment and Network Analysis](https://github.com/bcb420-2023/Jielin_Yang/wiki/Gene-Set-Enrichment-and-Network-Analysis)
 
 # Insights!
 > [Standardization in bioinformatics data deposition](https://github.com/bcb420-2023/Jielin_Yang/wiki/Standardization-in-bioinformatics-data-deposition)
@@ -45,6 +46,8 @@ To access the journal entries for all the activities documented in this course, 
 > [Gene Set Enrichment - What defines a gene set](https://github.com/bcb420-2023/Jielin_Yang/wiki/Gene-Set-Enrichment---What-defines-a-gene-set)
 >
 > [Community Detection of Functional Enrichment Networks](https://github.com/bcb420-2023/Jielin_Yang/wiki/Community-Detection-of-Functional-Enrichment-Networks)
+>
+> [From enrichment map to gene regulatory network](https://github.com/bcb420-2023/Jielin_Yang/wiki/From-enrichment-map-to-gene-regulatory-network)
 
 # Assignments
 > [Assignment 1 R Notebook](https://github.com/bcb420-2023/Jielin_Yang/blob/main/Dataset%20selection%20and%20initial%20processing/Assignment_1_Data_cleaning_and_identifier_mapping.Rmd)
