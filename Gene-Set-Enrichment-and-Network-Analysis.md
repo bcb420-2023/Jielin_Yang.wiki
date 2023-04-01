@@ -140,7 +140,7 @@ For classes, we do not specify this value. Additionally, we define `na_pos` as `
 For the tuning parameters of the network, we use the following values:
 
 - **Filter genes by expression:** True, this allows us to exclude genes that are not expressed in our dataset.
-- **FDR q-value cutoff:** 0.05. While in the GSEA analysis we consider a gene set to be significantly enriched if the FDR q-value is less than 0.25, this is rather a high threshold for false positives. Therefore, we use a relatively more stringent threshold of 0.1 for the network analysis. At this threshold, there are 248 gene sets that are significantly enriched. Using this threshold allows us to build a robust network but at the same time having sufficient number of gene sets (nodes) to extract common themes from the pathways.
+- **FDR q-value cutoff:** 0.05. While in the GSEA analysis we consider a gene set to be significantly enriched if the FDR q-value is less than 0.25, this is rather a high threshold for false positives. Therefore, we use a relatively more stringent threshold of 0.05 for the network analysis. At this threshold, there are 248 gene sets that are significantly enriched. Using this threshold allows us to build a robust network but at the same time having sufficient number of gene sets (nodes) to extract common themes from the pathways.
 - **Network connectivity cutoff:** 0.375. Here we use a combination of Jaccard and Overlap statistic to build the first snapshot of the network.
 
 We tried the following command to build the network from R:
@@ -182,6 +182,21 @@ Cyto_response <- RCy3::commandsGET(cmd)
 
 However, we obtain the following error: `Error: can't find argument 'enrichmentDataset1`. We are not sure why this error occurs since we followed the syntax listed by the authors of EnrichmentMap [here](https://baderlab.github.io/Cytoscape_workflows/EnrichmentMapPipeline/Protocol2_createEM.html#28_Create_an_Enrichment_map). Therefore, we manually build the network using the EnrichmentMap app in Cytoscape.
 
+#### Network Clarification
+
+Upon creation of the initial network, we have noticed that there are many gene sets nodes that are not connected with the others, and many gene sets nodes tend to be less related to fibrosis. Therefore, we increased the limit of q value cutoff to 0.01 as suggested by the authors of EnrichmentMap [here](https://www.nature.com/articles/s41596-018-0103-9). 
+
+We used a Prefused Force Directed Layout to visualize the network based on similarity coefficient. The network is shown below separately for up- and down-regulated pathways.
+
+Upregualted network:
+
+![](https://github.com/bcb420-2023/Jielin_Yang/raw/main/images/upreg_networkl.png)
+
+Downregulated network:
+
+![](https://github.com/bcb420-2023/Jielin_Yang/raw/main/images/downreg_networkl.png)
+
+Manual adjustment of the network was performed to reduce the overlap of the nodes and to make the network more readable. The final network is shown below.
 
 
 ## Conclusion
