@@ -72,11 +72,115 @@ The following illustrate the specific parameters used for GSEA:
 - **Number of permutations:** 1000
 - **Max size:** 200
 - **Min size:** 15
+ 
+Interestingly, the GSEA results for VTP vs control and VTP + TGF-β vs control + TGF-β are very similar. The similarity comes in the sense of the top enriched gene sets, the general order of the enriched gene sets, and the number of gene sets that are significantly enriched. This is likely due to the fact that the two sets of comparisons are very similar, and the only difference is the addition of TGF-β in the second set of comparisons. Therefore, the ranking from of the genes in the two sets of comparisons rather parallel. Since GSEA operates directly on the ranking of the genes without using the significance level of the differential expression analysis, it is expected that it is a lot more sensitive than ORA we have previously performed.
 
+The following table shows the table of results for the enriched gene sets in the down-regulated genes:
 
+| Term                                                                   | Size | ES        | NES       | NOM p-val | FDR q-val | Max Rank |
+| ---------------------------------------------------------------------- | ---- | --------- | --------- | --------- | --------- | -------- |
+| BETA1 INTEGRIN CELL SURFACE INTERACTIONS                               | 57   | \-0.7336  | \-2.57102 | 0         | 0         | 1538     |
+| PID_INTEGRIN1_PATHWAY                                                  | 42   | \-0.74992 | \-2.53438 | 0         | 0         | 1241     |
+| NON-INTEGRIN MEMBRANE-ECM INTERACTIONS                                 | 39   | \-0.76731 | \-2.48985 | 0         | 0         | 1142     |
+| HALLMARK_EPITHELIAL_MESENCHYMAL_TRANSITION                             | 145  | \-0.60435 | \-2.48929 | 0         | 0         | 2032     |
+| COLLAGEN BIOSYNTHESIS AND MODIFYING ENZYMES                            | 50   | \-0.71775 | \-2.4871  | 0         | 0         | 2295     |
+| ECM PROTEOGLYCANS                                                      | 36   | \-0.77228 | \-2.48509 | 0         | 0         | 1574     |
+| COLLAGEN FORMATION                                                     | 66   | \-0.68458 | \-2.44806 | 0         | 0         | 2295     |
+| BETA3 INTEGRIN CELL SURFACE INTERACTIONS                               | 37   | \-0.75668 | \-2.43864 | 0         | 0         | 1241     |
+| POST-TRANSLATIONAL PROTEIN PHOSPHORYLATION                             | 69   | \-0.66043 | \-2.42836 | 0         | 0         | 1553     |
+| EXTRACELLULAR MATRIX ORGANIZATION                                      | 123  | \-0.59439 | \-2.38904 | 0         | 0         | 2295     |
+| EXTERNAL ENCAPSULATING STRUCTURE ORGANIZATION                          | 124  | \-0.59613 | \-2.37032 | 0         | 0         | 2214     |
+| LAMININ INTERACTIONS                                                   | 21   | \-0.83222 | \-2.36968 | 0         | 0         | 850      |
+| GLYCOPROTEIN BIOSYNTHETIC PROCESS                                      | 186  | \-0.55799 | \-2.36725 | 0         | 0         | 1931     |
+| INTEGRIN CELL SURFACE INTERACTIONS                                     | 46   | \-0.69118 | \-2.35582 | 0         | 0         | 2364     |
+| EXTRACELLULAR STRUCTURE ORGANIZATION                                   | 123  | \-0.59439 | \-2.34847 | 0         | 0         | 2295     |
+| ELASTIC FIBRE FORMATION                                                | 35   | \-0.74717 | \-2.34602 | 0         | 0         | 1677     |
+| REGULATION OF IGF ACTIVITY BY IGFBP                                    | 76   | \-0.62527 | \-2.30256 | 0         | 0         | 1553     |
+| PID_INTEGRIN3_PATHWAY                                                  | 30   | \-0.74304 | \-2.29274 | 0         | 0         | 1241     |
+| REGULATION OF EXTRACELLULAR MATRIX ORGANIZATION                        | 43   | \-0.69913 | \-2.2841  | 0         | 0         | 917      |
+| MIRNA TARGETS IN ECM AND MEMBRANE RECEPTORS                            | 15   | \-0.86667 | \-2.28224 | 0         | 0         | 1531     |
+| COLLAGEN CHAIN TRIMERIZATION                                           | 29   | \-0.74648 | \-2.28144 | 0         | 0         | 2295     |
+| POSITIVE REGULATION OF PATHWAY-RESTRICTED SMAD PROTEIN PHOSPHORYLATION | 31   | \-0.74035 | \-2.26782 | 0         | 0         | 1703     |
+| ASSEMBLY OF COLLAGEN FIBRILS AND OTHER MULTIMERIC STRUCTURES           | 42   | \-0.68625 | \-2.2589  | 0         | 0         | 2295     |
+| PROTEOGLYCAN METABOLIC PROCESS                                         | 47   | \-0.6591  | \-2.25633 | 0         | 0         | 1350     |
+| CELL ADHESION MEDIATED BY INTEGRIN                                     | 21   | \-0.79009 | \-2.25139 | 0         | 0         | 1175     |
+| IMPORT INTO CELL                                                       | 85   | \-0.5988  | \-2.23937 | 0         | 5.45E-05  | 2555     |
+| PROTEIN GLYCOSYLATION                                                  | 146  | \-0.53746 | \-2.22627 | 0         | 5.25E-05  | 1931     |
+| TYPE I COLLAGEN SYNTHESIS IN THE CONTEXT OF OSTEOGENESIS IMPERFECTA    | 24   | \-0.75376 | \-2.20925 | 0         | 1.01E-04  | 1585     |
+| IMPORT ACROSS PLASMA MEMBRANE                                          | 70   | \-0.60472 | \-2.2068  | 0         | 9.79E-05  | 2555     |
+| MUCOPOLYSACCHARIDE METABOLIC PROCESS                                   | 46   | \-0.65356 | \-2.18917 | 0         | 2.82E-04  | 2804     |
 
+Many of the enriched terms are also consistent with the ORA result in the absence of VTP.
 
+### Network Analysis
 
+The network analysis was performed solely on the GSEA result showing the enriched terms for the effect of VTP without the presence of TGFB1. This is because the two GSEA results are very similar and performing network analysis on both will not provide more insights into the mechanism of VTP.
+
+Network analysis was performed manually using Cytoscape 3.9.1 with the EnrichmentMap pipeline. 
+
+> Again, we performed network analysis manually instead of using the `RCy3` package because the R is running inside the Docker container and the Cytoscape is running on the host machine. The `RCy3` package is not able to connect to the Cytoscape running on the host machine. It is possible to run R outside of Docker and connect to the Cytoscape, but we have also encountered the problems described later due to syntax. Thus, we decided to perform the network analysis manually.
+
+#### Network Construction
+
+We used the EnrichmentMap app in Cytoscape to scan the folder of GSEA results to generate the network. The folder scanned is `./Data/VTPControlPreranked`
+
+The other parameters have been automatically parsed and are listed as follows:
+
+- **Analysis Type:** GSEA
+- **Enrichments Pos:** gsea_report_for_na_pos_1680148985575.tsv
+- **Enrichments Neg:** gsea_report_for_na_neg_1680148985575.tsv
+- **GMT:** Human_GOBP_AllPathways_no_GO_iea_March_02_2023_symbol.gmt
+- **Ranks:** ranked_gene_list_na_pos_versus_na_neg_1680148985575.tsv (This is the same as the rank file we previously generated for running GSEA)
+- **Expression:** vtp_ctrl.rnk
+
+For expression used in the network analysis, are not interested in knowing the absolute expression level of the genes, but rather the relative expression level of the genes. Therefore, we used the rank file generated from the `vtp_ctrl.rnk` file, which shows the rank of the genes corresponding to the up- or down-regulation of the genes.
+
+For classes, we do not specify this value. Additionally, we define `na_pos` as `VTP` group and `na_neg` as `Control` group.
+
+For the tuning parameters of the network, we use the following values:
+
+- **Filter genes by expression:** True, this allows us to exclude genes that are not expressed in our dataset.
+- **FDR q-value cutoff:** 0.05. While in the GSEA analysis we consider a gene set to be significantly enriched if the FDR q-value is less than 0.25, this is rather a high threshold for false positives. Therefore, we use a relatively more stringent threshold of 0.1 for the network analysis. At this threshold, there are 248 gene sets that are significantly enriched. Using this threshold allows us to build a robust network but at the same time having sufficient number of gene sets (nodes) to extract common themes from the pathways.
+- **Network connectivity cutoff:** 0.375. Here we use a combination of Jaccard and Overlap statistic to build the first snapshot of the network.
+
+We tried the following command to build the network from R:
+
+```{r message = FALSE, tidy=TRUE, warning=FALSE, eval=FALSE}
+# Define parameters for EnrichmentMap network construction
+
+# Thresholds for gene set nodes
+pval_threshold <- 1
+qval_threshold <- 0.05
+# Thresholds for edges
+cutoff <- 0.375   # default for combined similarity score with Jaccard + Overlap
+metric <- "COMBINED"
+# Network parameters
+network_name <- "VTP_ctrl_network"
+gsea_result <- "./Data/VTPControl/edb/"
+gsea_result_file <- file.path(gsea_result, "results.edb")
+gsea_rank_file <- file.path(gsea_result, "vtp_ctrl.rnk")
+```
+
+```{r message = FALSE, tidy=TRUE, warning=FALSE, eval=FALSE}
+# Build the command for network construction
+cmd <- paste('enrichmentmap build analysisType="gsea"',
+             'gmtFile=', gsea_gmt,
+             'pvalue=', pval_threshold,
+             'qvalue=', qval_threshold,
+             'similarityCutoff=', cutoff,
+             'coefficients=', metric,
+             'ranksDataset1=', gsea_rank_file,
+             'enrichmentDataset1=', gsea_result_file,
+             'filterByExpressions=true',
+             'expressionDataset1=', gsea_rank_file,
+             sep = " ")
+```
+```{r message = FALSE, tidy=TRUE, warning=FALSE, eval=FALSE}
+# Run the command
+Cyto_response <- RCy3::commandsGET(cmd)
+```
+
+However, we obtain the following error: `Error: can't find argument 'enrichmentDataset1`. We are not sure why this error occurs since we followed the syntax listed by the authors of EnrichmentMap [here](https://baderlab.github.io/Cytoscape_workflows/EnrichmentMapPipeline/Protocol2_createEM.html#28_Create_an_Enrichment_map). Therefore, we manually build the network using the EnrichmentMap app in Cytoscape.
 
 
 
