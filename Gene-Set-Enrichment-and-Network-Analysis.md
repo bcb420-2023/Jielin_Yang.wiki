@@ -42,8 +42,6 @@ Additionally, we require the GSEA software and the Cytoscape software (with Enri
 
 The aim of the study is to evaluate the effect of VTP treatment on the expression of genes related to cardiac fibrosis. We have previously performed threshold over representation analysis on two sets of comparisons, i.e., VTP vs control and VTP + TGF-β vs control + TGF-β. Here, we will perform GSEA on the same two sets of comparisons.
 
-> GSEA was performed manually on the Windows platform using the GSEA software. The GSEA software can be downloaded [here](https://www.gsea-msigdb.org/gsea/index.jsp). While there are methods available to integrate GSEA into R, running R in docker via Windows Subsystem for Linux (WSL) does not seem to be able to connect GSEA to R. Hence, we have decided to perform GSEA manually.
-
 #### VTP vs control
 
 The following illustrate the specific parameters used for GSEA:
