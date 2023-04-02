@@ -198,6 +198,169 @@ Downregulated network:
 
 Manual adjustment of the network was performed to reduce the overlap of the nodes and to make the network more readable. The final network is shown below.
 
+#### Defining the major biological themes
+
+Based on the topology defined earlier, we can identify the major biological themes in the network. To this end, we used the `AutoAnnotate` plugin in Cytoscape to defined the clusters of the network and annotate semantic terms to the clusters. Here, we used the default parameters for the `AutoAnnotate` plugin, expect we allow the program to automatically layout the clusters to reduce overlap.
+
+The clusters are shown below.
+
+![](https://github.com/bcb420-2023/Jielin_Yang/raw/main/images/all.png)
+
+#### Collapse theme network
+
+To better visualize the relationship between the themes, we collapsed the network based on the clusters defined earlier. Again, we use the `AutoAnnotate` plugin to collapse the network. This done by selecting `Collapse All` in the `AutoAnnotate` menu under the control panel.
+
+The following are the parameters used to annotate the collapsed network:
+
+- Layout: CoSE (Compound Spring Embedder)
+- Color: phenotype (red: upregulated, blue: downregulated)
+- Size: Number of gene sets in the cluster
+
+![](https://github.com/bcb420-2023/Jielin_Yang/raw/main/images/collapsed.png)
+
+# Dark Matter
+
+## Genes with no Annotation
+
+The following is a list of genes that are significantly upregulated in the VTP group but have no annotation any database.
+
+```
+SPRYD3
+ERV3-1
+PALMD
+C7orf50
+C19orf48
+AL354740
+RMRP
+REX1BD
+PAQR4
+PTRH1
+SMIM29
+PPDPF
+EML2-AS1
+FAM43A
+AC009133
+VWA5B2
+ASMTL
+LINC01605
+C9orf16
+PRADC1
+C9orf116
+SPATA2L
+MROH1
+LENG9
+SCAND1
+RAB11B-AS1
+TMA7
+C8orf31
+C12orf43
+WDR13
+C1orf35
+C4orf48
+ADCK5
+AC090877
+MARCHF10
+SNX21
+FAM98C
+RPS6KL1
+LRRC2
+C12orf10
+PSMG4
+SLC9A3R2
+SCRN2
+AC073611
+ZNF511
+R3HCC1
+INAFM1
+ZNF428
+SMIM10L1
+DNTTIP1
+AC055839
+R3HDM4
+ATXN7L1
+C6orf47
+EVA1B
+TGFBR3L
+TRIM52-AS1
+HEMK1
+EFCAB11
+YDJC
+DANCR
+GPANK1
+PLEKHM1P1
+BCYRN1
+FAM174C
+C11orf68
+SPRYD7
+FAM149A
+COMTD1
+MYEOV
+CYHR1
+PMS2P1
+EVA1C
+SLIRP
+AC080112
+C16orf58
+CCDC159
+TMEM160
+C12orf45
+HDDC3
+AC008124
+SPAG7
+SMIM4
+WDR25
+```
+We tried to perform another ORA on these genes, while including GO terms with IEA evidence. However, we did not find any significant GO terms. The following is the result of the ORA.
+
+![](https://github.com/bcb420-2023/Jielin_Yang/raw/main/images/ORA_upreg_no_anno.png)
+
+Similarly, we have obtained the list of genes that are significantly downregulated in the VTP group but have no annotation any database.
+
+```
+ARL10
+WFDC21P
+PCNX1
+RNF145
+FAM234B
+SUSD1
+GPR180
+FGFR1OP
+TXNDC16
+ATRN
+TMEM159
+TMEM168
+KIAA1109
+TMEM184C
+CARMN
+TMEM68
+LINC02210
+RFTN2
+CLDND1
+MIR210HG
+TMEM245
+MFSD14B
+NXPE3
+NEMP2
+TMEM181
+AC005670
+CLHC1
+PABPC4L
+PINK1-AS
+PHTF1
+SLC35E1
+FNDC1
+LINC01503
+ANKRD37
+LMLN
+KCTD9
+TMEM260
+LRRC42
+```
+
+Again, the ORA for downregulated genes with no annotation did not yield any significant terms. The following is the result of the ORA.
+
+![](https://github.com/bcb420-2023/Jielin_Yang/raw/main/images/ORA_downreg_no_anno.png)
+
 
 ## Conclusion
 
