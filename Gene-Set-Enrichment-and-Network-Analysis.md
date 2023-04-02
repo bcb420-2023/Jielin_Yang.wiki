@@ -3,9 +3,9 @@
 * Using network analysis, identify the most important genes and pathways in antifibrosis treatments.
 
 ## Time management
-**Time estimated**: 12 hrs, **taken**:  hrs.
+**Time estimated**: 12 hrs, **taken**: 20 hrs.
 
-**Start date**: 2023-03-29, **End date** 2023-04-.
+**Start date**: 2023-03-29, **End date** 2023-04-02.
 
 ***
 
@@ -362,15 +362,92 @@ Again, the ORA for downregulated genes with no annotation did not yield any sign
 
 ## Conclusion
 
-
-
+Our analysis can conclude that VTP has an antifibrotic effect in cardiac stromal
+cells. This is mostly observent in the downregulation of genes that are involved in
+collagen formation and extracellular matrix remodeling. The upregulation of genes
+that are involved in the regulation of translation and protein synthesis are
+unexpectedly discovered. These upregulated pathways may be involved in the
+cytotoxic effect of VTP. This is supported by multiple studies on VTP on
+cancer cells.
 
 ## Outlook
 
-
-
+While the antifibrotic effect of VTP can be concluded, it remains important to 
+further reveal some of the potential side effects of VTP. The upregulation of
+translation and protein synthesis may be a potential cell-type independent
+side effect of VTP if any cytotoxicity is observed in cardiac stromal cells.
+However, dark matter genes are mostly attributed to the lack of annotation in
+the databases. Therefore, using previously curated data to extrat the side 
+effects of VTP may not be sufficient. It is important to further investigate
+such effects using experimental methods.
 
 ## References
 Garoffolo G, Casaburo M, Amadeo F, et al. Reduction of cardiac fibrosis by interference with YAP-dependent transactivation. Circulation Research. 2022;131(3):239-257.
 
 
+Porter KE, Turner NA. Cardiac fibroblasts: At the heart of myocardial remodeling. Pharmacology & therapeutics. 2009;123(2):255-278.
+
+Tallquist MD, Molkentin JD. Redefining the identity of cardiac fibroblasts. Nature Reviews Cardiology. 2017;14(8):484-491.
+
+Mia MM, Singh MK. The hippo signaling pathway in cardiac development and diseases. Frontiers in cell and developmental biology. 2019;7:211.
+
+Elosegui-Artola A, Andreu I, Beedle AE, et al. Force triggers YAP nuclear entry by regulating transport across nuclear pores. Cell. 2017;171(6):1397-1410.
+
+Panciera T, Azzolin L, Cordenonsi M, Piccolo S. Mechanobiology of YAP and TAZ in physiology and disease. Nature reviews Molecular cell biology. 2017;18(12):758-770.
+
+Brusatin G, Panciera T, Gandin A, Citron A, Piccolo S. Biomaterials and engineered microenvironments to control YAP/TAZ-dependent cell behaviour. Nature materials. 2018;17(12):1063-1075.
+
+Saadat S, Noureddini M, Mahjoubin-Tehran M, et al. Pivotal role of TGF-β
+/smad signaling in cardiac fibrosis: Non-coding RNAs as effectual players. Frontiers in cardiovascular medicine. 2021;7:588347.
+
+Robinson MD, McCarthy DJ, Smyth GK. edgeR: A bioconductor package for differential expression analysis of digital gene expression data. bioinformatics. 2010;26(1):139-140.
+
+Subramanian A, Tamayo P, Mootha VK, et al. Gene set enrichment analysis: A knowledge-based approach for interpreting genome-wide expression profiles. Proceedings of the National Academy of Sciences. 2005;102(43):15545-15550.
+
+Abatangelo L, Maglietta R, Distaso A, et al. Comparative study of gene set enrichment methods. BMC bioinformatics. 2009;10:1-12.
+
+Reimand J, Isserlin R, Voisin V, et al. Pathway enrichment analysis and visualization of omics data using g: Profiler, GSEA, cytoscape and EnrichmentMap. Nature protocols. 2019;14(2):482-517.
+
+Gillespie M, Jassal B, Stephan R, et al. The reactome pathway knowledgebase 2022. Nucleic acids research. 2022;50(D1):D687-D692.
+
+Slenter DN, Kutmon M, Hanspers K, et al. WikiPathways: A multifaceted pathway database bridging metabolomics to other omics research. Nucleic acids research. 2018;46(D1):D661-D667.
+
+Liberzon A, Subramanian A, Pinchback R, Thorvaldsdóttir H, Tamayo P, Mesirov JP. Molecular signatures database (MSigDB) 3.0. Bioinformatics. 2011;27(12):1739-1740.
+
+Shannon P, Markiel A, Ozier O, et al. Cytoscape: A software environment for integrated models of biomolecular interaction networks. Genome research. 2003;13(11):2498-2504.
+
+Kucera M, Isserlin R, Arkhangorodsky A, Bader GD. AutoAnnotate: A cytoscape app for summarizing networks with semantic annotations. F1000Research. 2016;5(1717):1717.
+
+Xin M, Kim Y, Sutherland LB, et al. Regulation of insulin-like growth factor signaling by yap governs cardiomyocyte proliferation and embryonic heart size. Science signaling. 2011;4(196):ra70-ra70.
+
+Totaro A, Panciera T, Piccolo S. YAP/TAZ upstream signals and downstream responses. Nature cell biology. 2018;20(8):888-899.
+
+Wang C, Zhu X, Feng W, et al. Verteporfin inhibits YAP function through up-regulating 14-3-3σ
+ sequestering YAP in the cytoplasm. American journal of cancer research. 2016;6(1):27.
+
+Wei C, Li X. Verteporfin inhibits cell proliferation and induces apoptosis in different subtypes of breast cancer cell lines without light activation. BMC cancer. 2020;20:1-8.
+
+Picchio V, Bordin A, Floris E, et al. The dynamic facets of the cardiac stroma: From classical markers to omics and translational perspectives. American Journal of Translational Research. 2022;14(2):1172.
+
+Floy ME, Mateyka TD, Foreman KL, Palecek SP. Human pluripotent stem cell-derived cardiac stromal cells and their applications in regenerative medicine. Stem cell research. 2020;45:101831.
+
+Konstantinou EK, Notomi S, Kosmidou C, et al. Verteporfin-induced formation of protein cross-linked oligomers and high molecular weight complexes is mediated by light and leads to cell toxicity. Scientific reports. 2017;7(1):46581.
+
+Huggett MT, Jermyn M, Gillams A, et al. Phase i/II study of verteporfin photodynamic therapy in locally advanced pancreatic cancer. British journal of cancer. 2014;110(7):1698-1704.
+
+Feng J, Gou J, Jia J, Yi T, Cui T, Li Z. Verteporfin, a suppressor of YAP–TEAD complex, presents promising antitumor properties on ovarian cancer. OncoTargets and therapy. Published online 2016:5371-5381.
+
+Dasari VR, Mazack V, Feng W, Nash J, Carey DJ, Gogoi R. Verteporfin exhibits YAP-independent anti-proliferative and cytotoxic effects in endometrial cancer cells. Oncotarget. 2017;8(17):28628.
+
+Korotkevich G, Sukhov V, Budin N, Shpak B, Artyomov MN, Sergushichev A. Fast gene set enrichment analysis. BioRxiv. Published online 2016:060012.
+
+Gu Z, Eils R, Schlesner M. Complex heatmaps reveal patterns and correlations in multidimensional genomic data. Bioinformatics. 2016;32(18):2847-2849.
+
+Gu Z, Gu L, Eils R, Schlesner M, Brors B. Circlize implements and enhances circular visualization in r. Bioinformatics. 2014;30(19):2811-2812.
+
+Piersma B, Bank RA, Boersema M. Signaling in fibrosis: TGF-β
+, WNT, and YAP/TAZ converge. Frontiers in medicine. 2015;2:59.
+
+Zhang J, Xu Q, Ren F, et al. Inhibition of YAP activation attenuates renal injury and fibrosis in angiotensin II hypertensive mice. Canadian Journal of Physiology and Pharmacology. 2021;99(10):1000-1006.
+
+Shi-Wen X, Racanelli M, Ali A, et al. Verteporfin inhibits the persistent fibrotic phenotype of lesional scleroderma dermal fibroblasts. Journal of Cell Communication and Signaling. 2021;15:71-80.
